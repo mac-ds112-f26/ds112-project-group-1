@@ -13,9 +13,8 @@ glaciers <- read.csv("../data/processed/glaciers.csv")
 library(tidyverse)
 library(plotly)
 
-west <- glaciers |> filter(utm_zone <= 13)
-
-# Sample if it's still large, to keep plotly responsive
+west <- glaciers |> 
+  filter(utm_zone <= 13)
 
 plot_ly(
   glaciers,
