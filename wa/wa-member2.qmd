@@ -3,3 +3,34 @@ title: "Catriona O"
 ---
 
 Work area to try code
+
+
+```{r}
+glaciers <- read.csv("../data/processed/glaciers.csv")
+```
+
+```{r}
+library(tidyverse)
+library(plotly)
+
+west <- glaciers |> filter(utm_zone <= 13)
+
+# Sample if it's still large, to keep plotly responsive
+
+plot_ly(
+  glaciers,
+  x = ~center_longitude,
+  y = ~center_latitude,
+  z = ~mean_elevation,
+  type = "scatter3d",
+  mode = "markers",
+  marker = list(size = 2, color = ~mean_elevation, colorscale = "Viridis",
+                showscale = TRUE)
+) |>
+  layout(scene = list(
+    xaxis = list(title = "Longitude"),
+    yaxis = list(title = "Latitude"),
+    zaxis = list(title = "Mean elevation (m)"),
+    aspectratio = list(x = 1.5, y = 1.5, z = 0.6)
+  ))
+```
