@@ -1,5 +1,74 @@
 ---
-title: "Member 3 First Name & Last Name Initial"
+title: "Abigail H"
 ---
 
 Your exploratory data analysis of the team datasets go here.
+
+```{r}
+library(tidyverse)
+library(dplyr)
+library(ggplot2)
+
+glaciers <- read.csv("../data/processed/glaciers.csv")
+```
+
+```{r}
+head(glaciers)
+dim(glaciers)
+```
+
+```{r}
+# Glacier locations
+ggplot(glaciers, aes(x = center_longitude, y = center_latitude, color = utm_zone)) +
+  geom_point(alpha = 0.4, size = 0.7) +
+  labs(
+    title = "Glacier Locations Across Five Geographic Regions",
+    x = "Longitude",
+    y = "Latitude",
+    color = "Region"
+  ) +
+  theme_minimal()
+```
+> Glaciers are concentrated primarily in 5 geographic regions regions: Alaska, Northern Arctic Canada, Southern Arctic Canada, Greenland, and Western Canada/USA
+> Greenland and Arctic Canada show large concentrations of glaciers at higher latitudes, while Alaska and Western Canada/USA have glaciers spread across a wider range of latitudes
+
+
+```{r}
+# Total glacier area by region
+region_area <- glaciers %>%
+  group_by(utm_zone) %>%
+  summarize(total_area = sum(area_km2, na.rm = TRUE))
+
+
+ggplot(region_area, aes(x = reorder(utm_zone, total_area),
+                        y = total_area,
+                        fill = utm_zone)) +
+  geom_bar(stat = "identity") +
+  coord_flip() +
+  labs(
+    title = "Total Glacier Area by Geographic Region",
+    x = "Region",
+    y = "Total Glacier Area (km²)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+> Glacier coverage varies substantially across regions, with the highest-ranked region having approximately 52,000 km^2 of total glacier area
+> A small number of regions account for a large share of total glacier coverage, while several regions have very little glacier area
+
+
+```{r}
+# Distribution of glacier elevations
+ggplot(glaciers, aes(x = mean_elevation)) +
+  geom_histogram(bins = 30, fill = "steelblue", color = "white") +
+  labs(
+    title = "Distribution of Mean Glacier Elevations",
+    x = "Mean Elevation (meters)",
+    y = "Number of Glaciers"
+  ) +
+  theme_minimal()
+```
+> Most glaciers have a mean elevation between approximately 700 and 2,000 meters, with the highest concentration around 1,000 meters
+> The number of glaciers decreases as mean elevation increases, with relatively few glaciers located above 3,000 meters
+
+
