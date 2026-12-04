@@ -39,7 +39,7 @@ glaciers |>
 glaciers |> 
   filter(area_km2 < 1) |> 
   ggplot(aes(x = area_km2)) +
-  geom_histogram(bins = 100)
+  geom_histogram(bins = 100, color = "white")
 
 glaciers |> 
   summarize(median_area = median(area_km2),
