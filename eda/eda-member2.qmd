@@ -23,7 +23,7 @@ dim(glaciers)
 
 ```{r}
 ggplot(glaciers, aes(mean_elevation)) +
-  geom_histogram(bins = 10, fill = "steelblue", color = "white")
+  geom_histogram(bins = 50, fill = "steelblue", color = "white")
 ```
 
 > Most glaciers sit between about 500 and 2,500 m, peaking around 1,000 to 1,500 m, with a long right tail of a few very high ones up to roughly 4,000 m or more.
@@ -52,7 +52,7 @@ ggplot(glaciers, aes(factor(utm_zone), median_elevation)) +
 
 ```{r}
 ggplot(glaciers, aes(center_longitude, center_latitude)) +
-  geom_point(aes(size = area_km2, color = mean_elevation, alpha = 0.4)) +
+  geom_point(aes(size = area_km2, color = mean_elevation, alpha = 0.1)) +
   coord_quickmap()
 ```
 

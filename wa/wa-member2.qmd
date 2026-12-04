@@ -13,23 +13,39 @@ glaciers <- read.csv("../data/processed/glaciers.csv")
 library(tidyverse)
 library(plotly)
 
-west <- glaciers |> 
-  filter(utm_zone <= 13)
-
 plot_ly(
   glaciers,
   x = ~center_longitude,
   y = ~center_latitude,
-  z = ~mean_elevation,
+  z = ~maximum_elevation,
   type = "scatter3d",
   mode = "markers",
-  marker = list(size = 2, color = ~mean_elevation, colorscale = "Viridis",
+  marker = list(size = 2, color = ~maximum_elevation, colorscale = "Viridis",
                 showscale = TRUE)
 ) |>
   layout(scene = list(
     xaxis = list(title = "Longitude"),
     yaxis = list(title = "Latitude"),
-    zaxis = list(title = "Mean elevation (m)"),
+    zaxis = list(title = "Max elevation (m)"),
     aspectratio = list(x = 1.5, y = 1.5, z = 0.6)
   ))
 ```
+
+
+```{r}
+glaciers <- glaciers |> 
+   mutate(region = ifelse(utm_zone <= 13, "West", "East"))
+```
+
+```{r}
+ggplot(glaciers, aes(x = median_elevation, color = region)) +
+  geom_density(fill = "steelblue", alpha = 0.5)
+```
+
+
+```{r}
+ggplot(west, aes(center_longitude, center_latitude)) +
+  geom_point(aes(size = area_km2, color = maximum_elevation, alpha = 0.1)) +
+  coord_quickmap()
+```
+
