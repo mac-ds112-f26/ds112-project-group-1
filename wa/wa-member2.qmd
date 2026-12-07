@@ -38,13 +38,22 @@ glaciers <- glaciers |>
 ```
 
 ```{r}
-ggplot(glaciers, aes(x = median_elevation, color = region)) +
-  geom_density(fill = "steelblue", alpha = 0.5)
+ggplot(glaciers, aes(x = median_elevation, fill = region, color = region)) +
+  geom_density(alpha = 0.5) +
+  scale_fill_manual(values = c("East" = "#E69F00", "West" = "#56B4E9")) +
+  scale_color_manual(values = c("East" = "#E69F00", "West" = "#56B4E9")) +
+  labs(
+    x = "Median Elevation",
+    y = "Density",
+    fill = "Region",
+    color = "Region"
+  ) +
+  theme_minimal()
 ```
 
 
 ```{r}
-ggplot(west, aes(center_longitude, center_latitude)) +
+ggplot(glaciers, aes(center_longitude, center_latitude)) +
   geom_point(aes(size = area_km2, color = maximum_elevation, alpha = 0.1)) +
   coord_quickmap()
 ```
