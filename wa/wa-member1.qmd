@@ -4,3 +4,37 @@ title: "Lindsay E"
 
 Work area to try code
 
+```{r}
+library(rnaturalearth, mosaic, ggthemes)
+
+world_boundaries <- ne_countries(returnclass = "sf")
+
+world_boundaries |> 
+  filter(continent == "North America") |> 
+  ggplot() + 
+  geom_sf() + 
+  geom_point(data = glaciers,
+             aes(x = center_longitude, y = center_latitude, color = area_km2),
+             alpha = 0.4, size = 0.2) +
+  scale_color_gradient(low = "blue", high = "red",
+                       name = "Area")+
+  theme_light() +
+  labs(x = "Longitude", y = "Latitude")
+
+```
+
+```{r}
+world_boundaries <- ne_countries(returnclass = "sf")
+
+world_boundaries |> 
+  filter(continent == "North America") |> 
+  ggplot() + 
+  geom_sf() + 
+  geom_point(data = glaciers,
+             aes(x = center_longitude, y = center_latitude, color = maximum_elevation),
+             alpha = 0.2, size = 0.2) +
+  scale_color_gradient(low = "blue", high = "red",
+                                    name = "Max Elevation")+
+  theme_light() +
+  labs(x = "Longitude", y = "Latitude")
+```
