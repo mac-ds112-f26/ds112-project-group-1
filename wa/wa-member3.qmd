@@ -10,7 +10,17 @@ glaciers <- glaciers |>
 
 ```{r}
 # Glacier area by region
+<<<<<<< Updated upstream
 ggplot(glaciers |> filter(area_km2 < 1),
+=======
+
+library(tidyverse)
+library(rnaturalearth)
+library(sf)
+glaciers <- read.csv("../data/processed/glaciers.csv")
+
+ggplot(glaciers %>% filter(area_km2 < 1),
+>>>>>>> Stashed changes
        aes(x = area_km2, fill = region)) +
   geom_histogram(aes(y = after_stat(density)),
                  binwidth = 0.05,

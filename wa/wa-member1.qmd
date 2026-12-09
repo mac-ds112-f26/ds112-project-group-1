@@ -5,8 +5,11 @@ title: "Lindsay E"
 Work area to try code
 
 ```{r}
-library(tidyverse, rnaturalearth, mosaic)
 
+library(tidyverse)
+library(rnaturalearth)
+library(sf)
+glaciers <- read.csv("../data/processed/glaciers.csv")
 world_boundaries <- ne_countries(returnclass = "sf")
 
 world_boundaries |> 
