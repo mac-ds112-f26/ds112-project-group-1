@@ -5,7 +5,7 @@ title: "Lindsay E"
 Work area to try code
 
 ```{r}
-library(rnaturalearth, mosaic)
+library(tidyverse, rnaturalearth, mosaic)
 
 world_boundaries <- ne_countries(returnclass = "sf")
 
