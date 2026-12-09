@@ -2,4 +2,53 @@
 title: "Abigail H"
 ---
 
-Work area to try code
+```{r}
+# Glacier area by region
+ggplot(glaciers %>% filter(area_km2 < 1),
+       aes(x = area_km2, fill = region)) +
+  geom_histogram(aes(y = after_stat(density)), binwidth = 0.05, alpha = 0.7) +
+  facet_wrap(~region) +
+  scale_x_continuous(limits = c(0, 1), expand = c(0, 0)) +
+  scale_fill_manual(values = c("East" = "#E69F00", "West" = "#56B4E9")) +
+  labs(
+    title = "Distribution of Glaciers Smaller Than 1km²",
+    x = "Glacier Area (km²)",
+    y = "Density"
+  ) +
+  theme_minimal() +
+    theme(
+      legend.position = "none",
+      plot.margin = margin(10, 30, 10, 10),
+      panel.spacing.x = grid::unit(1.2, "cm"),
+      axis.text.x = element_text(size = 9)
+  )
+```
+
+```{r}
+# Glacier area vs. Median Elevation
+ggplot(glaciers, aes(x = median_elevation,
+                     y = area_km2,
+                     color = region)) +
+  geom_point(alpha = 0.10, size = 0.5) +
+  geom_smooth(aes(group = region),
+              method = "lm",
+              se = FALSE,
+              color = "black",
+              linewidth = 0.7,
+              linetype = "12") +
+  facet_wrap(~region, scales = "fixed") +
+  scale_y_sqrt() +
+  coord_cartesian(xlim = c(0, 5000),
+                  ylim = c(0, 500)) +
+  scale_color_manual(values = c("East" = "#E69F00",
+                                "West" = "#56B4E9")) +
+  labs(
+    title = "Glacier Area Has Opposing Elevation Trends in the East and West",
+    subtitle = "East shows a slightly positive trend, while West shows a slightly negative trend",
+    x = "Median Elevation (m)",
+    y = "Glacier Area (km², square-root scale)"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
