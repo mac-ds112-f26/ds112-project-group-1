@@ -469,7 +469,9 @@ cookieconsent.run({
 <details class="code-fold"><summary>Code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a>glaciers <span class="sc">|&gt;</span> </span>
 <span id="cb5-2"><a href="#cb5-2" aria-label="2"></a>  <span class="fu">filter</span>(area_km2 <span class="sc">&lt;</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb5-3"><a href="#cb5-3" aria-label="3"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> area_km2)) <span class="sc">+</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">100</span>, <span class="at">color =</span> <span class="st">"blue"</span>, <span class="at">fill =</span> <span class="st">"lightblue"</span>) <span class="sc">+</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Square Area (km)"</span>, <span class="at">y =</span> <span class="st">"Number of Glaciers"</span>) <span class="sc">+</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="eda-member1_files/figure-html/unnamed-chunk-4-2.png" class="img-fluid figure-img" width="672"></p>
@@ -1049,21 +1051,23 @@ cookieconsent.run({
 <span id="cb10-47"><a href="#cb10-47" aria-label="39"></a>glaciers <span class="sc">|&gt;</span> </span>
 <span id="cb10-48"><a href="#cb10-48" aria-label="40"></a>  <span class="fu">filter</span>(area_km2 <span class="sc">&lt;</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> </span>
 <span id="cb10-49"><a href="#cb10-49" aria-label="41"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> area_km2)) <span class="sc">+</span></span>
-<span id="cb10-50"><a href="#cb10-50" aria-label="42"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">100</span>)</span>
-<span id="cb10-51"><a href="#cb10-51" aria-label="43"></a></span>
-<span id="cb10-52"><a href="#cb10-52" aria-label="44"></a>glaciers <span class="sc">|&gt;</span> </span>
-<span id="cb10-53"><a href="#cb10-53" aria-label="45"></a>  <span class="fu">summarize</span>(<span class="at">median_area =</span> <span class="fu">median</span>(area_km2),</span>
-<span id="cb10-54"><a href="#cb10-54" aria-label="46"></a>            <span class="at">mean_area =</span> <span class="fu">mean</span>(area_km2))</span>
-<span id="cb10-55"><a href="#cb10-55" aria-label="47"></a></span>
-<span id="cb10-56"><a href="#cb10-56" aria-label="48"></a>glaciers <span class="sc">|&gt;</span> </span>
-<span id="cb10-57"><a href="#cb10-57" aria-label="49"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(area_km2)) <span class="sc">|&gt;</span> </span>
-<span id="cb10-58"><a href="#cb10-58" aria-label="50"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span>
-<span id="cb10-59"><a href="#cb10-59" aria-label="51"></a><span class="in">```</span></span>
-<span id="cb10-60"><a href="#cb10-60" aria-label="52"></a></span>
-<span id="cb10-61"><a href="#cb10-61" aria-label="53"></a><span class="at">&gt; This plot shows the area of all of the glaciers in the data set.</span></span>
-<span id="cb10-62"><a href="#cb10-62" aria-label="54"></a><span class="at">&gt; Upon closer inspection, most of the data points fall below 0.5 with a median of 0.296.</span></span>
-<span id="cb10-63"><a href="#cb10-63" aria-label="55"></a><span class="at">&gt; The data is very skewed to the right because the mean area is 4.09.</span></span>
-<span id="cb10-64"><a href="#cb10-64" aria-label="56"></a><span class="at">&gt; So, most of the glaciers are less than half a km^2^ in area with a few data points that are very high with the biggest glacier being 3362.6 km^2^.</span></span>
+<span id="cb10-50"><a href="#cb10-50" aria-label="42"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">100</span>, <span class="at">color =</span> <span class="st">"blue"</span>, <span class="at">fill =</span> <span class="st">"lightblue"</span>) <span class="sc">+</span></span>
+<span id="cb10-51"><a href="#cb10-51" aria-label="43"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Square Area (km)"</span>, <span class="at">y =</span> <span class="st">"Number of Glaciers"</span>) <span class="sc">+</span></span>
+<span id="cb10-52"><a href="#cb10-52" aria-label="44"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb10-53"><a href="#cb10-53" aria-label="45"></a></span>
+<span id="cb10-54"><a href="#cb10-54" aria-label="46"></a>glaciers <span class="sc">|&gt;</span> </span>
+<span id="cb10-55"><a href="#cb10-55" aria-label="47"></a>  <span class="fu">summarize</span>(<span class="at">median_area =</span> <span class="fu">median</span>(area_km2),</span>
+<span id="cb10-56"><a href="#cb10-56" aria-label="48"></a>            <span class="at">mean_area =</span> <span class="fu">mean</span>(area_km2))</span>
+<span id="cb10-57"><a href="#cb10-57" aria-label="49"></a></span>
+<span id="cb10-58"><a href="#cb10-58" aria-label="50"></a>glaciers <span class="sc">|&gt;</span> </span>
+<span id="cb10-59"><a href="#cb10-59" aria-label="51"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(area_km2)) <span class="sc">|&gt;</span> </span>
+<span id="cb10-60"><a href="#cb10-60" aria-label="52"></a>  <span class="fu">head</span>(<span class="dv">10</span>)</span>
+<span id="cb10-61"><a href="#cb10-61" aria-label="53"></a><span class="in">```</span></span>
+<span id="cb10-62"><a href="#cb10-62" aria-label="54"></a></span>
+<span id="cb10-63"><a href="#cb10-63" aria-label="55"></a><span class="at">&gt; This plot shows the area of all of the glaciers in the data set.</span></span>
+<span id="cb10-64"><a href="#cb10-64" aria-label="56"></a><span class="at">&gt; Upon closer inspection, most of the data points fall below 0.5 with a median of 0.296.</span></span>
+<span id="cb10-65"><a href="#cb10-65" aria-label="57"></a><span class="at">&gt; The data is very skewed to the right because the mean area is 4.09.</span></span>
+<span id="cb10-66"><a href="#cb10-66" aria-label="58"></a><span class="at">&gt; So, most of the glaciers are less than half a km^2^ in area with a few data points that are very high with the biggest glacier being 3362.6 km^2^.</span></span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
