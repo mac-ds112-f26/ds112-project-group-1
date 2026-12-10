@@ -2,25 +2,25 @@
 title: "Abigail H"
 ---
 
-```{r}
-glaciers <- glaciers |> 
-   mutate(region = ifelse(utm_zone <= 13, "West", "East"))
-```
 
 
 ```{r}
 # Glacier area by region
-<<<<<<< Updated upstream
-ggplot(glaciers |> filter(area_km2 < 1),
-=======
+
 
 library(tidyverse)
 library(rnaturalearth)
 library(sf)
+library(dplyr)
+library(plotly)
 glaciers <- read.csv("../data/processed/glaciers.csv")
 
+glaciers$region <- ifelse(glaciers$utm_zone <= 13, "West", "East")
+
+glaciers |> count(region)
+summary(glaciers$area_km2)
+
 ggplot(glaciers %>% filter(area_km2 < 1),
->>>>>>> Stashed changes
        aes(x = area_km2, fill = region)) +
   geom_histogram(aes(y = after_stat(density)),
                  binwidth = 0.05,
