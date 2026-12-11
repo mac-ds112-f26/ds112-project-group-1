@@ -75,4 +75,24 @@ ggplot(glaciers, aes(x = median_elevation,
   theme_minimal() +
   theme(legend.position = "none")
 ```
+```{r}
+ggplot(glaciers, aes(x = median_elevation,
+                     y = area_km2,
+                     color = region)) +
+  geom_point(alpha = 0.10, size = 0.5) +
+  geom_smooth(aes(group = region),
+              method = "lm",
+              se = FALSE,
+              color = "black",
+              linewidth = 0.7,
+              linetype = "12") +
+  facet_wrap(~region, scales = "fixed") +
+  scale_y_sqrt() +
+  coord_cartesian(xlim = c(0, 5000),
+                  ylim = c(0, 500)) +
+  scale_color_manual(values = c("East" = "#E69F00",
+                                "West" = "#56B4E9")) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
 
