@@ -1,10 +1,6 @@
 ---
 title: "Report"
+format: html
 ---
 
-Your report goes here.
-
-```{r}
-# a test code chunk
-```
-
+{{< video https://www.youtube.com/watch?v=BgAWVRN0UgU >}}
