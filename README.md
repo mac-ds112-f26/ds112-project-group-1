@@ -60,6 +60,8 @@ R-Studio Version: 2026.11.0+203
 
 - To avoid potential problems down the road, you need to prevent RStudio from preserving the workspace between sessions as follows: open RStudio → from the Tools menu, select Global Options… → select General option from the left menu list if not selected, select the Basic tab from the top if not selected → under Workspace, uncheck “Restore .RData into workspace at startup” and for “Save workspace to .RDate on exit:” select “Never” → click Apply → click OK.
 
+#### Cleaning Code:
+
 ```{r}
 library(tidyverse)
 library(dplyr)
