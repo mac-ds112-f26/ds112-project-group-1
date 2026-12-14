@@ -60,6 +60,33 @@ R-Studio Version: 2026.11.0+203
 
 - To avoid potential problems down the road, you need to prevent RStudio from preserving the workspace between sessions as follows: open RStudio → from the Tools menu, select Global Options… → select General option from the left menu list if not selected, select the Basic tab from the top if not selected → under Workspace, uncheck “Restore .RData into workspace at startup” and for “Save workspace to .RDate on exit:” select “Never” → click Apply → click OK.
 
+```{r}
+library(tidyverse)
+library(dplyr)
+library(readr)
+
+alaska <- read.csv("../raw/_alaska-attributes.csv")
+arc_canN <- read.csv("../raw/_arctic_canada_north-attributes.csv")
+arc_canS <- read.csv("../raw/_arctic_canada_south-attributes.csv")
+gln_per <- read.csv("../raw/_greenland_periphery-attributes.csv")
+wCanUS <- read.csv("../raw/_western_canada_usa-attributes.csv")
+
+glaciers <- alaska |> 
+  full_join(arc_canN) |> 
+  full_join(arc_canS) |> 
+  full_join(gln_per) |> 
+  full_join(wCanUS) |> 
+  mutate(center_longitude = cenlon,
+         center_latitude = cenlat,
+         minimum_elevation = zmin_m,
+         maximum_elevation = zmax_m,
+         median_elevation = zmed_m,
+         mean_elevation = zmean_m,
+         maximum_length = lmax_m) |> 
+  select(-glims_id, -o1region, -o2region, -rgi_id, -anlys_id, -subm_id, -surge_type, -term_type, -conn_lvl, -primeclass, -glac_name, -src_date, -cenlon, -cenlat, -is_rgi6, -termlon, -termlat, -zmin_m, -zmax_m, -zmed_m, -zmean_m, -lmax_m, -dem_source)
+write_csv(glaciers, "glaciers.csv")
+```
+
 ### What does the expected output look like? You can use one or more screenshots of the main features.
 
 ![](images/clipboard-4273071910.png)
