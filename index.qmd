@@ -6,6 +6,8 @@ editor:
     wrap: sentence
 ---
 
+{{< video https://www.youtube.com/watch?v=BgAWVRN0UgU >}}
+
 ### Background (Why Glaciers?)
 
 We chose to do our project on glaciers because we are interested in the environment and how climate change impacts different regions.
@@ -90,9 +92,7 @@ ggplot(glaciers %>% filter(area_km2 < 1),
 ```
 
 This distribution has generally the same trends as the previous plot.
-This makes sense because it would be latitude that would have a stronger affect on this data than longitude.
-The longitudes could be at similar climates, so temperature and precipitation wouldn't have as much of an affect on the cracking of the glaciers and their areas.
-The latitudes, and how close to the equator the glaciers are, would have a stronger affect, but this isn't shown in this plot.
+This makes sense because it would be latitude that would have a stronger affect on this data than longitude. The longitudes could be at similar climates, so temperature and precipitation wouldn't have as much of an affect on the cracking of the glaciers and their areas. The latitudes, and how close to the equator the glaciers are, would have a stronger affect, but this isn't shown in this plot.
 
 #### Glacier Elevations by Region
 
@@ -149,4 +149,3 @@ ggplot(glaciers, aes(x = median_elevation,
 
 From this graph we can see that the relationship between Glacier Area and Glacier Median Elevation differs across regions. Generally in the Eastern region as Elevation increases, Area increases as well. In the Western region as Elevation increases, Area decreases. 
 
-{{< video https://www.youtube.com/watch?v=BgAWVRN0UgU >}}
