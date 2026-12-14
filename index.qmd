@@ -3,10 +3,6 @@ title: "Report"
 format: html
 ---
 
-# A Cold Case
-
-{{< video https://www.youtube.com/watch?v=BgAWVRN0UgU >}}
-
 ### Background (Why Glaciers?)
 
 We chose to do our project on glaciers because we are interested in the environment and how climate change impacts different regions.
@@ -45,7 +41,7 @@ glaciers |>
   geom_histogram(bins = 100, color = "blue", fill = "lightblue") +
   labs(x = "Square Area (km²)", y = "Number of Glaciers") +
   theme_minimal() +
-  labs(title = "Regional Area of Glaciers")+
+  labs(title = "Area of Glaciers")+
   theme(plot.title = element_text(face = "bold"))
 
 ```
@@ -75,7 +71,7 @@ ggplot(glaciers %>% filter(area_km2 < 1),
                "West" = "#56B4E9")
   ) +
   labs(
-    title = "Distribution of Glaciers Smaller Than 1 km²",
+    title = "Regional Area of Glaciers",
     x = "Glacier Area (km²)",
     y = "Density"
   ) +
@@ -93,3 +89,5 @@ This distribution has generally the same trends as the previous plot.
 This makes sense because it would be latitude that would have a stronger affect on this data than longitude.
 The longitudes could be at similar climates, so temperature and precipitation wouldn't have as much of an affect on the cracking of the glaciers and their areas.
 The latitudes, and how close to the equator the glaciers are, would have a stronger affect, but this isn't shown in this plot.
+
+{{< video https://www.youtube.com/watch?v=BgAWVRN0UgU >}}
