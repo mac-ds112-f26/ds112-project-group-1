@@ -46,10 +46,6 @@ glaciers |>
 glaciers |> 
   summarize(median_area = median(area_km2),
             mean_area = mean(area_km2))
-
-glaciers |> 
-  arrange(desc(area_km2)) |> 
-  head(10)
 ```
 
 > This plot shows the area of all of the glaciers in the data set.

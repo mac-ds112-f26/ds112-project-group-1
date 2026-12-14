@@ -3,4 +3,44 @@ title: "Report"
 format: html
 ---
 
+# A Cold Case
+
 {{< video https://www.youtube.com/watch?v=BgAWVRN0UgU >}}
+
+### Background (Why Glaciers?)
+
+We chose to do our project on glaciers because we are interested in the environment and how climate change impacts different regions.
+Glaciers are very good indicators of climate change because of how noticeable their fluctuations are in response to environmental cues such as temperature and precipitation.
+
+### Data
+
+We got our data from the Global Land Ice Measurements from Space (GLIMS) from the National Snow and Ice Data Center through the University of Colorado Boulder. It is an international program that tracks glaciers using satellites and aerial photos, comparing across historical maps. 
+
+### Research Question
+
+How does the area and elevation of glaciers vary across different regions?
+
+### Data Analysis
+
+```{r}
+library(tidyverse)
+glaciers <- read.csv("data/processed/glaciers.csv")
+
+```
+
+
+```{r}
+glaciers |> 
+  ggplot(aes(x = area_km2)) +
+  geom_histogram(bins = 100)
+
+glaciers |> 
+  filter(area_km2 < 1) |> 
+  ggplot(aes(x = area_km2)) +
+  geom_histogram(bins = 100, color = "blue", fill = "lightblue") +
+  labs(x = "Square Area (km)", y = "Number of Glaciers") +
+  theme_minimal() +
+  labs(title = "Area of Glaciers")
+
+```
+
