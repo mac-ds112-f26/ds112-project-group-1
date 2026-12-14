@@ -38,17 +38,22 @@ glaciers <- glaciers |>
 ```
 
 ```{r}
+glaciers <- glaciers |> 
+   mutate(region = ifelse(utm_zone <= 13, "West", "East"))
+
 ggplot(glaciers, aes(x = median_elevation, fill = region, color = region)) +
   geom_density(alpha = 0.5) +
   scale_fill_manual(values = c("East" = "#E69F00", "West" = "#56B4E9")) +
   scale_color_manual(values = c("East" = "#E69F00", "West" = "#56B4E9")) +
   labs(
+    title = "Regional Distribution of Median Elevation",
     x = "Median Elevation",
     y = "Density",
     fill = "Region",
     color = "Region"
   ) +
-  theme_minimal()
+  theme_minimal() +
+  theme(plot.title = element_text(face = "bold"))
 ```
 
 
