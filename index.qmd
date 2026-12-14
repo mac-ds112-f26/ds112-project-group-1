@@ -14,7 +14,8 @@ Glaciers are very good indicators of climate change because of how noticeable th
 
 ### Data
 
-We got our data from the Global Land Ice Measurements from Space (GLIMS) from the National Snow and Ice Data Center through the University of Colorado Boulder. It is an international program that tracks glaciers using satellites and aerial photos, comparing across historical maps. 
+We got our data from the Global Land Ice Measurements from Space (GLIMS) from the National Snow and Ice Data Center through the University of Colorado Boulder.
+It is an international program that tracks glaciers using satellites and aerial photos, comparing across historical maps.
 
 ### Research Question
 
@@ -22,25 +23,73 @@ How does the area and elevation of glaciers vary across different regions?
 
 ### Data Analysis
 
-```{r}
+```{r, echo = FALSE}
 library(tidyverse)
 glaciers <- read.csv("data/processed/glaciers.csv")
 
 ```
 
+#### Glacier Areas
 
-```{r}
-glaciers |> 
-  ggplot(aes(x = area_km2)) +
-  geom_histogram(bins = 100)
+First, we wanted to look at just the distribution of the areas of glaciers.
+Our data set contained observations that were over 3000 km^2^ however most of the glaciers are between 0 and 1 km^2^, so the visualization only shows these values.
+
+```{r, echo = FALSE}
+# glaciers |>
+#   ggplot(aes(x = area_km2)) +
+#   geom_histogram(bins = 100)
 
 glaciers |> 
   filter(area_km2 < 1) |> 
   ggplot(aes(x = area_km2)) +
   geom_histogram(bins = 100, color = "blue", fill = "lightblue") +
-  labs(x = "Square Area (km)", y = "Number of Glaciers") +
+  labs(x = "Square Area (km²)", y = "Number of Glaciers") +
   theme_minimal() +
-  labs(title = "Area of Glaciers")
+  labs(title = "Regional Area of Glaciers")+
+  theme(plot.title = element_text(face = "bold"))
 
 ```
 
+The areas of the glaciers have a decreasing overall trend, or there are fewer glaciers as area increases.
+This makes sense because with rising temperatures, cracks form in the glaciers splitting them into smaller pieces, therefore creating separate, smaller glaciers.
+
+#### Glacier Areas by Region
+
+Next, we wanted to look at how the areas of glaciers varied by region.
+We again filtered our data set to be glaciers with areas no more than 1 km^2^ to better see the trends in the data.
+
+```{r, echo = FALSE}
+glaciers$region <- ifelse(glaciers$utm_zone <= 13, "West", "East")
+ggplot(glaciers %>% filter(area_km2 < 1),
+       aes(x = area_km2, fill = region)) +
+  geom_histogram(aes(y = after_stat(density)),
+                 binwidth = 0.05,
+                 alpha = 0.7) +
+  facet_wrap(~region) +
+  scale_x_continuous(
+    limits = c(0, 1),
+    expand = c(0, 0)
+  ) +
+  scale_fill_manual(
+    values = c("East" = "#E69F00",
+               "West" = "#56B4E9")
+  ) +
+  labs(
+    title = "Distribution of Glaciers Smaller Than 1 km²",
+    x = "Glacier Area (km²)",
+    y = "Density"
+  ) +
+  theme_minimal() +
+  theme(
+    legend.position = "none",
+    plot.margin = margin(10, 30, 10, 10),
+    panel.spacing.x = grid::unit(1.5, "cm"),
+    axis.text.x = element_text(size = 9)
+  )+
+  theme(plot.title = element_text(face = "bold"))
+```
+
+This distribution has generally the same trends as the previous plot.
+This makes sense because it would be latitude that would have a stronger affect on this data than longitude.
+The longitudes could be at similar climates, so temperature and precipitation wouldn't have as much of an affect on the cracking of the glaciers and their areas.
+The latitudes, and how close to the equator the glaciers are, would have a stronger affect, but this isn't shown in this plot.
