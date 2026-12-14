@@ -92,11 +92,13 @@ ggplot(glaciers %>% filter(area_km2 < 1),
 ```
 
 This distribution has generally the same trends as the previous plot.
-This makes sense because it would be latitude that would have a stronger affect on this data than longitude. The longitudes could be at similar climates, so temperature and precipitation wouldn't have as much of an affect on the cracking of the glaciers and their areas. The latitudes, and how close to the equator the glaciers are, would have a stronger affect, but this isn't shown in this plot.
+This makes sense because it would be latitude that would have a stronger affect on this data than longitude.
+The longitudes could be at similar climates, so temperature and precipitation wouldn't have as much of an affect on the cracking of the glaciers and their areas.
+The latitudes, and how close to the equator the glaciers are, would have a stronger affect, but this isn't shown in this plot.
 
 #### Glacier Elevations by Region
 
-We also wanted to look at how elevation is distributed across the two regions. 
+We also wanted to look at how elevation is distributed across the two regions.
 
 ```{r, echo = FALSE}
 ggplot(glaciers, aes(x = median_elevation, fill = region, color = region)) +
@@ -114,11 +116,13 @@ ggplot(glaciers, aes(x = median_elevation, fill = region, color = region)) +
   theme(plot.title = element_text(face = "bold"))
 ```
 
-Both the Eastern and Western regions have a right skewed distribution of elevation, but the Western distribution is generally higher. This makes sense because the mountain ranges on the West Coast are a lot newer and higher than ranges in the Eastern region.
+Both the Eastern and Western regions have a right skewed distribution of elevation, but the Western distribution is generally higher.
+This makes sense because the mountain ranges on the West Coast are a lot newer and higher than ranges in the Eastern region.
 
 #### Glacier Regional Trends of Area vs Median Elevation
 
-Now we will compare the regional trends of Area in relationship to Median Elevation. The y axis of the following graph is scaled by square root to better show all of our data. 
+Now we will compare the regional trends of Area in relationship to Median Elevation.
+The y axis of the following graph is scaled by square root to better show all of our data.
 
 ```{r}
 ggplot(glaciers, aes(x = median_elevation,
@@ -141,11 +145,15 @@ ggplot(glaciers, aes(x = median_elevation,
     title = "Glacier Area vs Median Elevation based on Region",
     x = "Median Elevation (m)",
     y = "Glacier Area (km²)",
-    color = "Region"
+    color = NULL
   ) +
   theme_minimal() +
-  theme(plot.title = element_text(face = "bold"))
+  theme(plot.title = element_text(face = "bold"))+
+  theme(legend.position = "none")
 ```
 
-From this graph we can see that the relationship between Glacier Area and Glacier Median Elevation differs across regions. Generally in the Eastern region as Elevation increases, Area increases as well. In the Western region as Elevation increases, Area decreases. 
+From this graph we can see that the relationship between Glacier Area and Glacier Median Elevation differs across regions.
+Generally in the Eastern region as Elevation increases, Area increases as well.
+In the Western region as Elevation increases, Area decreases.
 
+<embed src="Glaciers.pdf" type="application/pdf" width="100%" height="600px" />
