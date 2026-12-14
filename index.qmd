@@ -96,6 +96,8 @@ The latitudes, and how close to the equator the glaciers are, would have a stron
 
 #### Glacier Elevations by Region
 
+We also wanted to look at how elevation is distributed across the two regions. 
+
 ```{r, echo = FALSE}
 ggplot(glaciers, aes(x = median_elevation, fill = region, color = region)) +
   geom_density(alpha = 0.5) +
@@ -112,7 +114,11 @@ ggplot(glaciers, aes(x = median_elevation, fill = region, color = region)) +
   theme(plot.title = element_text(face = "bold"))
 ```
 
+Both the Eastern and Western regions have a right skewed distribution of elevation, but the Western distribution is generally higher. This makes sense because the mountain ranges on the West Coast are a lot newer and higher than ranges in the Eastern region.
+
 #### Glacier Regional Trends of Area vs Median Elevation
+
+Now we will compare the regional trends of Area in relationship to Median Elevation. The y axis of the following graph is scaled by square root to better show all of our data. 
 
 ```{r}
 ggplot(glaciers, aes(x = median_elevation,
@@ -141,5 +147,6 @@ ggplot(glaciers, aes(x = median_elevation,
   theme(plot.title = element_text(face = "bold"))
 ```
 
+From this graph we can see that the relationship between Glacier Area and Glacier Median Elevation differs across regions. Generally in the Eastern region as Elevation increases, Area increases as well. In the Western region as Elevation increases, Area decreases. 
 
 {{< video https://www.youtube.com/watch?v=BgAWVRN0UgU >}}
