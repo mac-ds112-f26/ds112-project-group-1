@@ -11,7 +11,7 @@ editor:
 ### Background (Why Glaciers?)
 
 We chose to do our project on glaciers because we are interested in the environment and how climate change impacts different regions.
-Glaciers are very good indicators of climate change because of how noticeable their fluctuations are in response to environmental cues such as temperature and precipitation.
+Glaciers are very good indicators of climate change because of how noticeable their fluctuations are in response to environmental cues such as temperature and precipitation. [^index-1]
 
 ### Data
 
@@ -124,7 +124,7 @@ This makes sense because the mountain ranges on the West Coast are a lot newer a
 Now we will compare the regional trends of Area in relationship to Median Elevation.
 The y axis of the following graph is scaled by square root to better show all of our data.
 
-```{r}
+```{r, echo = FALSE}
 ggplot(glaciers, aes(x = median_elevation,
                      y = area_km2,
                      color = region)) +
@@ -155,5 +155,23 @@ ggplot(glaciers, aes(x = median_elevation,
 From this graph we can see that the relationship between Glacier Area and Glacier Median Elevation differs across regions.
 Generally in the Eastern region as Elevation increases, Area increases as well.
 In the Western region as Elevation increases, Area decreases.
+
+### Conclusion
+
+Our research lead to several conclusions about our data.
+Glaciers on East and West coasts have similar typical size.
+It is likely more aligned with how far from the equator the glaciers are.
+For example, the glaciers in the U.S. are closer to the equator and noticeably smaller compared to those in Western Canada.
+Median Elevation also differs from East to West.
+Glaciers on the West coast are often higher than glaciers on the East coast.
+
+##### Why?
+
+Glaciers that are lower in latitude, like those on the western coast, need to form above the equilibrium line.
+At lower latitudes where it is warmer, this line is higher, meaning that these glaciers only form at high peaks at the tops of mountains.
+Also, mountain ranges in the west are also a lot taller because they are a lot newer than the ranges in the arctic, so the snowfall builds higher on those peaks than it would on mountains in the arctic.[^index-2]
+
+[^index-1]: GLIMS. https://nsidc.org/data/glims. Accessed 30 Nov. 2026.
+[^index-2]: Ohmura et al., Climate at the equilibrium line of glaciers: https://www.cambridge.org/core/journals/journal-of-glaciology/article/climate-at-the-equilibrium-line-of-glaciers/8DCF1C24E32A6781CC365853535CD16F 
 
 <embed src="Glaciers.pdf" type="application/pdf" width="100%" height="600px" />
