@@ -67,11 +67,11 @@ library(tidyverse)
 library(dplyr)
 library(readr)
 
-alaska <- read.csv("../raw/_alaska-attributes.csv")
-arc_canN <- read.csv("../raw/_arctic_canada_north-attributes.csv")
-arc_canS <- read.csv("../raw/_arctic_canada_south-attributes.csv")
-gln_per <- read.csv("../raw/_greenland_periphery-attributes.csv")
-wCanUS <- read.csv("../raw/_western_canada_usa-attributes.csv")
+alaska <- read.csv("data/raw/_alaska-attributes.csv")
+arc_canN <- read.csv("data/raw/_arctic_canada_north-attributes.csv")
+arc_canS <- read.csv("data/raw/_arctic_canada_south-attributes.csv")
+gln_per <- read.csv("data/raw/_greenland_periphery-attributes.csv")
+wCanUS <- read.csv("data/raw/_western_canada_usa-attributes.csv")
 
 glaciers <- alaska |> 
   full_join(arc_canN) |> 
