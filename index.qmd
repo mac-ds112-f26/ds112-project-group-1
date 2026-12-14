@@ -1,6 +1,9 @@
 ---
 title: "Report"
 format: html
+editor: 
+  markdown: 
+    wrap: sentence
 ---
 
 ### Background (Why Glaciers?)
@@ -21,6 +24,7 @@ How does the area and elevation of glaciers vary across different regions?
 
 ```{r, echo = FALSE}
 library(tidyverse)
+library(ggplot2)
 glaciers <- read.csv("data/processed/glaciers.csv")
 
 ```
@@ -89,5 +93,53 @@ This distribution has generally the same trends as the previous plot.
 This makes sense because it would be latitude that would have a stronger affect on this data than longitude.
 The longitudes could be at similar climates, so temperature and precipitation wouldn't have as much of an affect on the cracking of the glaciers and their areas.
 The latitudes, and how close to the equator the glaciers are, would have a stronger affect, but this isn't shown in this plot.
+
+#### Glacier Elevations by Region
+
+```{r, echo = FALSE}
+ggplot(glaciers, aes(x = median_elevation, fill = region, color = region)) +
+  geom_density(alpha = 0.5) +
+  scale_fill_manual(values = c("East" = "#E69F00", "West" = "#56B4E9")) +
+  scale_color_manual(values = c("East" = "#E69F00", "West" = "#56B4E9")) +
+  labs(
+    title = "Regional Distribution of Median Elevation",
+    x = "Median Elevation (m)",
+    y = "Density",
+    fill = "Region",
+    color = "Region"
+  ) +
+  theme_minimal() +
+  theme(plot.title = element_text(face = "bold"))
+```
+
+#### Glacier Regional Trends of Area vs Median Elevation
+
+```{r}
+ggplot(glaciers, aes(x = median_elevation,
+                     y = area_km2,
+                     color = region)) +
+  geom_point(alpha = 0.20, size = 0.5) +
+  geom_smooth(aes(group = region),
+              method = "lm",
+              se = FALSE,
+              color = "black",
+              linewidth = 0.7,
+              linetype = "12") +
+  facet_wrap(~region, scales = "fixed") +
+  scale_y_sqrt() +
+  coord_cartesian(xlim = c(0, 5000),
+                  ylim = c(0, 500)) +
+  scale_color_manual(values = c("East" = "#E69F00",
+                                "West" = "#56B4E9")) +
+  labs(
+    title = "Glacier Area vs Median Elevation based on Region",
+    x = "Median Elevation (m)",
+    y = "Glacier Area (km²)",
+    color = "Region"
+  ) +
+  theme_minimal() +
+  theme(plot.title = element_text(face = "bold"))
+```
+
 
 {{< video https://www.youtube.com/watch?v=BgAWVRN0UgU >}}
