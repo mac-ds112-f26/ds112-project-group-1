@@ -159,7 +159,7 @@ Generally in the Eastern region as Elevation increases, Area increases as well.
 In the Western region as Elevation increases, Area decreases.
 
 
-### Visualizing Glacier Elevations Across Regions in North America
+#### Visualizing Glacier Elevations Across Regions in North America
 
 Looking to answer our research question visually, we next examine the changes in elevation across a map of North America. 
 
