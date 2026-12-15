@@ -27,8 +27,10 @@ How does the area and elevation of glaciers vary across different regions?
 ```{r, echo = FALSE}
 library(tidyverse)
 library(ggplot2)
+library(rnaturalearth)
+library(sf)
 glaciers <- read.csv("data/processed/glaciers.csv")
-
+world_boundaries <- ne_countries(returnclass = "sf")
 ```
 
 #### Glacier Areas
@@ -148,13 +150,58 @@ ggplot(glaciers, aes(x = median_elevation,
     color = NULL
   ) +
   theme_minimal() +
-  theme(plot.title = element_text(face = "bold"))+
+  theme(plot.title = element_text(face = "bold")) +
   theme(legend.position = "none")
 ```
 
 From this graph we can see that the relationship between Glacier Area and Glacier Median Elevation differs across regions.
 Generally in the Eastern region as Elevation increases, Area increases as well.
 In the Western region as Elevation increases, Area decreases.
+
+
+### Visualizing Glacier Elevations Across Regions in North America
+
+Looking to answer our research question visually, we next examine the changes in elevation across a map of North America. 
+
+```{r, echo = FALSE}
+world_boundaries |> 
+  filter(continent == "North America") |> 
+  ggplot() + 
+  geom_sf() + 
+  geom_point(data = glaciers,
+             aes(x = center_longitude, y = center_latitude, color = maximum_elevation),
+             alpha = 0.2, size = 0.2) +
+  scale_color_gradient(low = "blue", high = "red",
+                                    name = "Max Elevation") +
+  theme_void() +
+  labs(title = "Glacier Elevations Across Regions in North America") +
+  theme(plot.title = element_text(face = "bold"))
+```
+We find that the elevations between the west and east coasts of North America are relatively consistent in elevation. However, the elevations of the glaciers on land are significantly higher which makes sense because those ones are likely on mountains. 
+
+
+#### Visualizing Glacier Areas Across Regions in North America
+
+We also wanted to see the visual representation of glacier areas across the regions in North America. We only look at glaciers with an area less than or equal to 1 squared-kilometer to better identify the trends in the data. 
+
+```{r, echo = FALSE}
+glaciers1 <- glaciers |> 
+  filter(area_km2 <= 1)
+world_boundaries |> 
+  filter(continent == "North America") |> 
+  ggplot() + 
+  geom_sf() + 
+  geom_point(data = glaciers1,
+             aes(x = center_longitude, y = center_latitude, color = area_km2),
+             alpha = 0.4, size = 0.2) +
+  scale_color_gradient(low = "blue", high = "red",
+                       name = "Area")+
+  theme_void() +
+  labs(title = "Glacier Elevations Across Areas in North America") +
+  theme(plot.title = element_text(face = "bold"))
+```
+We find that glaciers have larger areas in Northern Canada, which from a scientific perspective makes sense as there are bigger and larger ice sheets in this region. Also, all of the glaciers in the United States have smaller areas which also makes intuitive sense as they are closer to the equator, and are therefore in slightly warmer climates with more melting. There is also the possibility that the ones on land are likely lakes. 
+
 
 ### Conclusion
 
